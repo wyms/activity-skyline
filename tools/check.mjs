@@ -183,6 +183,11 @@ if (termsFile && !existsSync(termsFile)) fail("PRIVATE_TERMS_FILE", "is set but 
 const privateTerms = termsFile && existsSync(termsFile)
   ? readFileSync(termsFile, "utf8").split(/\r?\n/).map(line => line.trim().toLowerCase()).filter(line => line && !line.startsWith("#"))
   : [];
+if (!privateTerms.length) {
+  const reason = "Private-name scan skipped. Set PRIVATE_TERMS_FILE to a nonempty local list.";
+  if (process.argv.includes("--require-private-terms")) fail("PRIVATE_TERMS_FILE", reason);
+  else console.warn(reason);
+}
 const everything = walk(".");
 for (const file of everything) {
   const size = statSync(path.join(root, file)).size, lowerName = file.toLowerCase();
