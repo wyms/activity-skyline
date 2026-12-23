@@ -8,7 +8,7 @@ cd "$(git rev-parse --show-toplevel)"
 git fetch --quiet origin
 [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "Push main before publishing, so the live site matches the repository." >&2; exit 1; }
 
-node tools/check.mjs
+node tools/check.mjs --require-private-terms
 node --test tests/*.test.cjs > /dev/null || { echo "Tests failed. Run npm test to see why. Nothing was published." >&2; exit 1; }
 echo "Tests passed."
 
