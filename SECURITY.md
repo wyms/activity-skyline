@@ -22,4 +22,6 @@ Please report a suspected vulnerability privately through this repository's **Se
 
 GitHub Pages does not let a site set its own response headers, so the content policy is delivered in the page itself. All project sites under one GitHub account share an origin; this site stores nothing in the browser. Profile lookups depend on a service this project does not run: it could stop or return wrong counts, but it cannot run code on the page.
 
+There are no third-party packages or bundled libraries, so the only software to keep patched is the Node release that runs the tests and publish checks. `package.json` names the oldest patched release in each supported line; raise it when Node publishes a security release.
+
 Before publishing, set `PRIVATE_TERMS_FILE` to a private file outside the repository with one name per line. Local checks warn when the list is empty or missing. Publishing requires at least one entry.

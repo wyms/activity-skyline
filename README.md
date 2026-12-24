@@ -27,7 +27,7 @@ The assembled piece is 179 × 37 mm and up to 26.4 mm high. The combined STL tak
 
 ## Run it locally
 
-Requires Node 20 or later. There are no packages to install.
+Requires a supported Node release with its security fixes: 22.24, 24.24 or 26.15, or later in those lines. Node 20 stopped receiving fixes in 2026. Node is used only for the tests and publish checks; the site itself runs no Node code and has no packages to install.
 
 ```sh
 npm test         # unit tests and the publish checks

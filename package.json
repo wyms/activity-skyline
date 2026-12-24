@@ -2,7 +2,7 @@
   "name": "activity-skyline",
   "private": true,
   "description": "A browser studio that turns a year of GitHub activity into a 3D-printable desk sculpture.",
-  "engines": {"node": ">=20"},
+  "engines": {"node": "^22.24.0 || ^24.24.0 || >=26.15.0"},
   "scripts": {
     "test": "node --test tests/*.test.cjs",
     "check": "node tools/check.mjs",
